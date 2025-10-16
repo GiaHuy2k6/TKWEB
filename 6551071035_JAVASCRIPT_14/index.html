@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chuyển đổi Theme bằng jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        transition: background-color 0.5s, color 0.5s;
+        text-align: center;
+        padding: 50px;
+      }
+      .light-theme {
+        background-color: #ffffff;
+        color: #222;
+      }
+      .dark-theme {
+        background-color: #222;
+        color: #ffffff;
+      }
+
+      .toggle-btn {
+        margin-top: 30px;
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background-color: #4caf50;
+        color: white;
+      }
+
+      .toggle-btn.off {
+        background-color: #555;
+      }
+    </style>
+  </head>
+
+  <body class="light-theme">
+    <h1>Chuyển đổi giao diện (Theme Switcher)</h1>
+    <p>Nhấn nút bên dưới để đổi giữa chế độ sáng và tối.</p>
+
+    <button id="toggleTheme" class="toggle-btn">Off</button>
+
+    <script>
+      $(document).ready(function () {
+        $("#toggleTheme").click(function () {
+          if ($(this).text() === "Off") {
+            $("body").removeClass("dark-theme").addClass("light-theme");
+            $(this).text("On").removeClass("off").addClass("on");
+          } else {
+            $("body").removeClass("light-theme").addClass("dark-theme");
+            $(this).text("Off").removeClass("on").addClass("off");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

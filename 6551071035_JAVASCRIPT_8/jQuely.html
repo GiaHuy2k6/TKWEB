@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Máy tính đơn giản - jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    input, button {
+      margin: 5px;
+      padding: 5px 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Máy tính đơn giản (jQuery)</h2>
+  <input type="number" id="num1" placeholder="Số 1">
+  <button class="op">+</button>
+  <button class="op">-</button>
+  <button class="op">×</button>
+  <button class="op">/</button>
+  <button class="op">^</button>
+  <input type="number" id="num2" placeholder="Số 2">
+  = 
+  <input type="text" id="result" readonly>
+  <script>
+    $(document).ready(function() {
+      $(".op").click(function() {
+        const a = parseFloat($("#num1").val());
+        const b = parseFloat($("#num2").val());
+        const op = $(this).text();
+        let res;
+
+        if (isNaN(a) || isNaN(b)) {
+          alert("Vui lòng nhập đủ hai số!");
+          return;
+        }
+        switch (op) {
+          case '+': res = a + b; break;
+          case '-': res = a - b; break;
+          case '×': res = a * b; break;
+          case '/': res = b !== 0 ? a / b : "Lỗi chia 0"; break;
+          case '^': res = Math.pow(a, b); break;
+        }
+        $("#result").val(res);
+      });
+    });
+  </script>
+</body>
+</html>

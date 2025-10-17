@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Display a random image - DOM</title>
+<style>
+  body { margin-top: 30px; text-align: center; }
+  img { margin-top: 20px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div>
+  <button id="jsstyle" onclick="display_random_image()">Show Image</button>
+</div>
+<div id="imageContainer"></div>
+
+<script>
+function display_random_image() {
+  const images = [
+    { src: "http://farm4.staticflickr.com/3691/11268502654_f28f05966c_m.jpg", width: 240, height: 160 },
+    { src: "http://farm1.staticflickr.com/33/45336904_1aef569b30_n.jpg", width: 320, height: 195 },
+    { src: "http://farm6.staticflickr.com/5211/5384592886_80a512e2c9.jpg", width: 500, height: 343 }
+  ];
+
+  const randomIndex = Math.floor(Math.random() * images.length);
+  const imgData = images[randomIndex];
+
+  const img = document.createElement("img");
+  img.src = imgData.src;
+  img.width = imgData.width;
+  img.height = imgData.height;
+
+  const container = document.getElementById("imageContainer");
+  container.innerHTML = "";
+  container.appendChild(img);
+}
+</script>
+</body>
+</html>

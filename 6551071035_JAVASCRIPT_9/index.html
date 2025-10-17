@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Form Validation Exercise</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+      }
+      h2 {
+        text-align: center;
+        color: green;
+      }
+      label {
+        display: inline-block;
+        width: 200px;
+        margin-bottom: 5px;
+      }
+      input,
+      select {
+        margin-bottom: 8px;
+        padding: 5px;
+      }
+      .buttons {
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Personal Information</h2>
+    <form id="infoForm">
+      <label>Enter name*:</label>
+      <input type="text" id="name" /><br />
+
+      <label>Sex*:</label>
+      <input type="radio" name="sex" value="Male" />Male
+      <input type="radio" name="sex" value="Female" />Female<br />
+
+      <label>Enter email address*:</label>
+      <input type="text" id="email" /><br />
+
+      <label>Enter birthday (MM/DD/YYYY)*:</label>
+      <input type="text" id="birthday" placeholder="MM/DD/YYYY" /><br />
+
+      <label>Enter street address (line 1)*:</label>
+      <input type="text" id="address" /><br />
+
+      <label>Enter city*:</label>
+      <input type="text" id="city" /><br />
+
+      <label>Select a region*:</label>
+      <select id="region">
+        <option value="">--Select--</option>
+        <option>North</option>
+        <option>Central</option>
+        <option>South</option></select
+      ><br />
+
+      <label>Enter 5-digit ZIP code*:</label>
+      <input type="text" id="zip" /><br />
+
+      <div class="buttons">
+        <button type="button" id="finish">Finished</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+    </form>
+
+    <script>
+      $(document).ready(function () {
+        $("#clear").click(function () {
+          $("#infoForm")[0].reset();
+        });
+
+        $("#finish").click(function () {
+          const name = $("#name").val().trim();
+          const sex = $("input[name='sex']:checked").val();
+          const email = $("#email").val().trim();
+          const birthday = $("#birthday").val().trim();
+          const address = $("#address").val().trim();
+          const city = $("#city").val().trim();
+          const region = $("#region").val();
+          const zip = $("#zip").val().trim();
+
+          if (
+            !name ||
+            !sex ||
+            !email ||
+            !birthday ||
+            !address ||
+            !city ||
+            !region ||
+            !zip
+          ) {
+            alert("Vui lòng nhập đầy đủ các trường có dấu *!");
+            return;
+          }
+
+          const emailPattern =
+            /^[A-Za-z0-9]+(\.[A-Za-z0-9]+)?@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+          if (!emailPattern.test(email)) {
+            alert("Email không hợp lệ! Vui lòng nhập đúng định dạng.");
+            return;
+          }
+
+          const datePattern =
+            /^(0?[1-9]|1[0-2])[\/\-](0?[1-9]|[12]\d|3[01])[\/\-](\d{4})$/;
+          const match = birthday.match(datePattern);
+          if (!match) {
+            alert(
+              "Ngày sinh không đúng định dạng (MM/DD/YYYY hoặc MM-DD-YYYY)."
+            );
+            return;
+          }
+          const month = parseInt(match[1]);
+          const day = parseInt(match[2]);
+          const year = parseInt(match[3]);
+          const currentYear = new Date().getFullYear();
+          if (
+            year >= currentYear ||
+            month < 1 ||
+            month > 12 ||
+            day < 1 ||
+            day > 31
+          ) {
+            alert("Ngày sinh không hợp lệ!");
+            return;
+          }
+
+          const zipPattern = /^\d{5}$/;
+          if (!zipPattern.test(zip)) {
+            alert("ZIP code phải gồm đúng 5 chữ số!");
+            return;
+          }
+
+          alert("Dữ liệu hợp lệ! Form đã được hoàn tất.");
+        });
+      });
+    </script>
+  </body>
+</html>

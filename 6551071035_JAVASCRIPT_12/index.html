@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Câu 12 - Hiển thị textbox với jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f7f7f7;
+        padding: 40px;
+      }
+      .section {
+        margin-bottom: 25px;
+        background: white;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 20px;
+        width: 350px;
+        box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+      }
+      label {
+        font-weight: bold;
+      }
+      input[type="text"] {
+        display: block;
+        margin-top: 8px;
+        padding: 5px;
+        width: 90%;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section">
+      <label>Do you have a Passport?</label><br />
+      <input type="radio" name="passport" value="yes" /> Yes
+      <input type="radio" name="passport" value="no" /> No
+      <input
+        type="text"
+        id="passportInfo"
+        placeholder="Enter passport number..."
+        style="display: none"
+      />
+    </div>
+
+    <div class="section">
+      <label>Do you have a Credit Card?</label><br />
+      <input type="radio" name="credit" value="yes" /> Yes
+      <input type="radio" name="credit" value="no" /> No
+      <input
+        type="text"
+        id="creditInfo"
+        placeholder="Enter credit card number..."
+        style="display: none"
+      />
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        $("input[name='passport']").change(function () {
+          if ($(this).val() === "yes") {
+            $("#passportInfo").slideDown();
+          } else {
+            $("#passportInfo").slideUp();
+          }
+        });
+        $("input[name='credit']").change(function () {
+          if ($(this).val() === "yes") {
+            $("#creditInfo").slideDown();
+          } else {
+            $("#creditInfo").slideUp();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

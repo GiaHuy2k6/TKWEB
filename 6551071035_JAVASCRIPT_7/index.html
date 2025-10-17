@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chuyển hướng đến đường link - DOM</title>
+</head>
+<body>
+  <h1>Nhập đường link và nhấn "Submit" để chuyển hướng:</h1>
+  <form id="linkForm">
+    <input type="text" id="linkInput" placeholder="Nhập đường link">
+    <button type="submit">Submit</button>
+  </form>
+  <script>
+    document.getElementById("linkForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let link = document.getElementById("linkInput").value.trim();
+      if (link === "") {
+        alert("Vui lòng nhập đường link!");
+        return;
+      }
+      let confirmGo = confirm("Bạn có chắc muốn truy cập vào liên kết này?");
+      if (confirmGo) {
+        window.location.href = link;
+      }
+    });
+  </script>
+</body>
+</html>

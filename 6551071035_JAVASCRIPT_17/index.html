@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Accordion bằng jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background-color: #f5f5f5;
+      }
+
+      .accordion {
+        width: 500px;
+        margin: auto;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+      }
+
+      h3 {
+        background-color: #4caf50;
+        color: white;
+        margin: 0;
+        padding: 15px;
+        cursor: pointer;
+        font-size: 18px;
+      }
+
+      .content {
+        display: none;
+        padding: 15px;
+        border-top: 1px solid #ccc;
+        background-color: #fafafa;
+      }
+
+      h3:hover {
+        background-color: #45a049;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="accordion">
+      <h3>Phần 1: Giới thiệu</h3>
+      <div class="content">
+        <p>
+          Đây là nội dung phần 1. Accordion cho phép mở một mục duy nhất tại một
+          thời điểm.
+        </p>
+      </div>
+
+      <h3>Phần 2: Nội dung chi tiết</h3>
+      <div class="content">
+        <p>
+          Đây là nội dung phần 2. Khi bạn mở phần này, phần khác sẽ tự động đóng
+          lại.
+        </p>
+      </div>
+
+      <h3>Phần 3: Kết luận</h3>
+      <div class="content">
+        <p>
+          Đây là nội dung phần 3. Accordion thường được dùng trong FAQ hoặc giao
+          diện web hiện đại.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        $("h3").click(function () {
+          $(".content").slideUp();
+          if (!$(this).next().is(":visible")) {
+            $(this).next().slideDown();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
